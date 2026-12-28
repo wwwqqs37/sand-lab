@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sand-lab · 物理化学落沙元胞沙盒</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          <div>
+            <h1>sand-lab</h1>
+            <p class="subtitle">零依赖落沙物理 · 密度置换 · 热传导与相变化学沙盒</p>
+          </div>
+        </div>
+        <div class="meta-pills">
+          <span class="pill pill--amber">12 ELEMENTS</span>
+          <span class="pill pill--mint">THERMAL FIELD</span>
+          <a class="pill pill--link" href="https://github.com/wwwqqs37/sand-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <div class="tool-group" id="preset-buttons" aria-label="预设场景"></div>
+        <div class="tool-group">
+          <button class="btn btn--primary" id="btn-toggle" type="button">暂停</button>
+          <button class="btn" id="btn-step" type="button">单步</button>
+          <button class="btn" id="btn-heat" type="button" aria-pressed="false">热成像视图</button>
+          <button class="btn btn--danger" id="btn-clear" type="button">清空</button>
+        </div>
+        <div class="tool-group brush-group">
+          <label for="brush-size">笔刷</label>
+          <input id="brush-size" type="range" min="1" max="12" step="1" value="4" />
+          <span class="mono" id="brush-val">4px</span>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="stage-card">
+          <div class="canvas-shell">
+            <canvas id="sand-canvas" width="180" height="120" aria-label="落沙物理模拟画布"></canvas>
+            <div class="hud-overlay" id="hud-overlay">
+              <span id="hud-probe">坐标 — · —°C · —</span>
+              <span id="hud-stats">粒子 0 · 0 FPS</span>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span>左键绘制当前元素 · 右键快速擦除 · 鼠标悬停读取实时温度与物质</span>
+            <span class="mono">Grid 180 × 120 · TypedArray</span>
+          </div>
+        </section>
+
+        <aside class="palette-card">
+          <div class="palette-head">
+            <h2>元素面板</h2>
+            <span class="mono">12 种物质</span>
+          </div>
+          <div class="palette-grid" id="palette-grid"></div>
+          <div class="element-info" id="element-info"></div>
+          <div class="reaction-box">
+            <h3>化学与相变规则</h3>
+            <ul>
+              <li><code>岩浆 + 水</code> → 岩石 + 蒸汽</li>
+              <li><code>水 ≥ 100°C</code> → 沸腾成蒸汽；遇冷 <code>≤ 72°C</code> 冷凝</li>
+              <li><code>寒冰 ≥ 2°C</code> → 融化为水；<code>水 ≤ -2°C</code> 结冰</li>
+              <li><code>原油 / 木材</code> 遇火或高温 → 剧烈燃烧产烟</li>
+              <li><code>强酸</code> → 腐蚀木 / 石 / 沙 / 冰并释放烟雾</li>
+              <li><code>沙子 &gt; 水 &gt; 原油</code> → 按密度自动分层置换</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>核心引擎 <code>src/sand.js</code> 采用纯 <code>Uint8Array / Float32Array</code>，与浏览器零耦合，由 <code>node --test</code> 验证。</span>
+        <span>Inspired by The Powder Toy &amp; Noita cellular physics.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
